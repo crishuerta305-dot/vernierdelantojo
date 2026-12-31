@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Vernier del Antojo — Catálogo</title>
+  <style>
+    :root {
+      --navy: #0b1b3a;
+      --navy-2: #122a57;
+      --yellow: #ffd000;
+      --orange: #ff6b00;
+      --bg: #071124;
+      --card: #0f2247;
+      --surface: #f8fafc;
+      --text: #f5f7fb;
+      --muted: #b8c4dc;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--navy-2), var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Encabezado pegajoso */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(7, 17, 36, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--yellow);
+      background: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+      color: var(--yellow);
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      background: rgba(255, 208, 0, 0.12);
+      color: var(--yellow);
+    }
+
+    .search-box {
+      flex: 1 1 230px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--yellow);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1120px;
+      margin: 24px auto 8px;
+      padding: 0 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(18, 42, 87, 0.95), rgba(11, 27, 58, 0.95));
+      border: 1px solid rgba(255, 208, 0, 0.35);
+      border-radius: 24px;
+      padding: 28px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1 1 420px;
+    }
+
+    .hero-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--yellow);
+      background: var(--bg);
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #071124;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 560px;
+      line-height: 1.45;
+    }
+
+    .hero-delivery {
+      margin-top: 8px;
+      font-size: 0.9rem !important;
+      color: var(--yellow) !important;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--yellow);
+      color: #071124;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Catálogo */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h3 {
+      font-size: 1.2rem;
+      color: var(--yellow);
+    }
+
+    .section-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--yellow);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .promo-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      color: #071124;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .card-cta {
+      margin-top: auto;
+      font-size: 0.8rem;
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    /* Contacto / Footer */
+    footer.contact-section {
+      max-width: 1120px;
+      margin: 12px auto 40px;
+      padding: 0 18px;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+
+    .contact-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .contact-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .contact-meta span {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .contact-meta a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .contact-meta a:hover {
+      color: var(--yellow);
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 8, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--navy);
+      border: 1px solid rgba(255, 208, 0, 0.45);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-head img {
+      width: 84px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-head h2 {
+      font-size: 1.1rem;
+      color: var(--yellow);
+      margin-bottom: 4px;
+    }
+
+    .modal-promo {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #071124;
+      background: var(--yellow);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .flavors-title {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .flavors-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flavor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .flavor-price {
+      font-weight: 700;
+      color: var(--yellow);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img class="logo-circle" src="img/logo.jpg" alt="Logo El Vernier del Antojo" onerror="this.style.display='none'" />
+        <div>
+          <h1>El Vernier del Antojo</h1>
+          <p>Cero tolerancia al bajón de azúcar</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#contacto">Contáctanos</a>
+      </nav>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Buscar producto..." autocomplete="off" />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Presentación">
+    <div class="hero-card">
+      <div class="hero-left">
+        <img class="hero-logo" src="img/logo.jpg" alt="Logotipo El Vernier del Antojo" onerror="this.style.display='none'" />
+        <div class="hero-copy">
+          <span class="hero-tag">Cero tolerancia al bajón de azúcar</span>
+          <h2>El Vernier del Antojo</h2>
+          <p>Dulces, chocolates y bebidas importadas con promociones por pieza o combo. Toca cualquier producto para revisar sabores, precios y pedir por WhatsApp.</p>
+          <p class="hero-delivery">Entregas a domicilio apartir de $350 - $400 o entregas en punto medio en municipios de TULTITLAN, CUAUTITLAN, CUAUTITLAN IZCALLI, TLALNEPANTLA Y ESTACIONES DEL TREN SUBURBANO-AIFA; Envios a toda la republica mexicana a partir de $1000 MXN.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#catalogo">VER PRODUCTOS</a>
+        <a class="btn-secondary" href="#contacto">Contáctanos</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalogo">
+    <div class="section-header">
+      <h3>Catálogo</h3>
+      <span id="catalogCount" class="section-count">15 productos</span>
+    </div>
+    <section id="catalogGrid" class="grid" aria-label="Listado de productos"></section>
+  </main>
+
+  <footer id="contacto" class="contact-section">
+    <div class="contact-card">
+      <div>
+        <div class="contact-kicker">CONTÁCTANOS</div>
+        <h2>ESTAMOS PARA ATENDERTE</h2>
+        <p>¿Buscas un sabor en específico, armar un combo o confirmar disponibilidad al momento? Escríbenos directo.</p>
+      </div>
+      <div class="contact-meta">
+        <div><span>INSTAGRAM:</span> <a href="https://instagram.com/chris_huertta" target="_blank" rel="noopener">chris_huertta</a></div>
+        <div><a href="https://instagram.com/chrisshuertaaa" target="_blank" rel="noopener">chrisshuertaaa</a></div>
+        <div><span>GMAIL:</span> <a href="mailto:crishuerta305@gmail.com">crishuerta305@gmail.com</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Cerrar">✕</button>
+      <div class="modal-head">
+        <img id="modalImg" src="" alt="" />
+        <div>
+          <h2 id="modalTitle"></h2>
+          <span id="modalPromo" class="modal-promo"></span>
+        </div>
+      </div>
+      <p class="flavors-title">Sabores y precios disponibles:</p>
+      <div id="modalFlavors" class="flavors-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1,
+        name: "ICEBREAKERS ICE CUBES & MINTS",
+        promo: "1x$80 · 2x$140",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77376.jpg",
+        flavors: [
+          { name: "FRUIT PUNCH (40 CHICLES)" },
+          { name: "GOLDEN PINEAPPLE (40 CHICLES)" },
+          { name: "PIÑA COLADA (40 CHICLES)" },
+          { name: "RASPBERRY SORBET (40 CHICLES)" },
+          { name: "CHERRY LIMEADE (40 CHICLES)" },
+          { name: "FROZEN BERRY BLAST (40 CHICLES)" },
+          { name: "STRAWBERRY LIMONADE (40 CHICLES)" },
+          { name: "STRAWBERRY DAIQUIRI (40 CHICLES)" },
+          { name: "PASTILLAS DE MENTA (102 PASTILLAS)" }
+        ] },
+      { id: 2,
+        name: "MR BEAST FEASTABLES 60g",
+        promo: "4x$150",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77872.jpg",
+        flavors: [
+          { name: "MILK CHOCOLATE" },
+          { name: "MILK CRUNCH" },
+          { name: "ALMOND" },
+          { name: "DARK CHOCOLATE" },
+          { name: "PEANUTS BUTTER CRUNCH" },
+          { name: "COOKIES & CREAM" }
+        ] },
+      { id: 3,
+        name: "FERRERO ROCHER BAR 90g",
+        promo: "2x$150",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77879.jpg",
+        flavors: [
+          { name: "CHOCOLATE BLANCO" },
+          { name: "DARK CHOCOLATE WITH HAZELNUT AND COCOA" }
+        ] },
+      { id: 4,
+        name: "LINDT EXCELLENCE 100g",
+        promo: "1x$110 · 2x$160",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77902.jpg",
+        flavors: [
+          { name: "COCONUT" },
+          { name: "CARAMEL WITH A TOUCH OF SEA SALT" },
+          { name: "A TOUCH OF SEA SALT" },
+          { name: "CHILLI" }
+        ] },
+      { id: 5,
+        name: "LINDT CLASSIC RECIPE 115-125g",
+        promo: "1x$110 · 2x$160",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77904.jpg",
+        flavors: [
+          { name: "CARAMEL WITH SEA SALT" },
+          { name: "COOKIES AND CREAM" },
+          { name: "MILK CHOCOLATE WITH INTENSE COCOA NUTS" },
+          { name: "MILK" },
+          { name: "CRISP" }
+        ] },
+      { id: 6,
+        name: "LINDT LINDOR 100g",
+        promo: "1x$110 · 2x$160",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77912.jpg",
+        flavors: [
+          { name: "WHITE" },
+          { name: "MILK" },
+          { name: "DARK" }
+        ] },
+      { id: 7,
+        name: "KIT KAT 42g",
+        promo: "$25",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77927.jpg",
+        flavors: [
+          { name: "TRADICIONAL" },
+          { name: "DARK" },
+          { name: "CHOCOLATE FROSTED DONUT" },
+          { name: "STRAWBERRY DARK CHOCOLATE" },
+          { name: "MINT DARK" }
+        ] },
+      { id: 8,
+        name: "KIT KAT 85g",
+        promo: "1x$45 · 2x$80",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77939.jpg",
+        flavors: [
+          { name: "TRADICIONAL" },
+          { name: "DARK" },
+          { name: "CHOCOLATE FROSTED DONUT" },
+          { name: "STRAWBERRY DARK CHOCOLATE" },
+          { name: "MINT DARK" }
+        ] },
+      { id: 9,
+        name: "MILKA 90g",
+        promo: "3x$170",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/77971.jpg",
+        flavors: [
+          { name: "HAPPY COWS" },
+          { name: "ALUNE HAZELNUTS" },
+          { name: "OREO" },
+          { name: "CON LECHE" },
+          { name: "CHOCOLATE BLANCO" }
+        ] },
+      { id: 10,
+        name: "SKITTLES GUMMIES 164g",
+        promo: "$60",
+        img: "img/78033.jpg",
+        flavors: [
+          { name: "SKITTLES GUMMIES 164g" }
+        ] },
+      { id: 11,
+        name: "SKITTLES ORIGINAL 204g",
+        promo: "$60",
+        img: "img/78040.jpg",
+        flavors: [
+          { name: "SKITTLES ORIGINAL 204g" }
+        ] },
+      { id: 12,
+        name: "SKITTLES ORIGINAL 67.4g",
+        promo: "$35",
+        img: "img/78045.jpg",
+        flavors: [
+          { name: "SKITTLES ORIGINAL 67.4g" }
+        ] },
+      { id: 13,
+        name: "LIFESAVERS GUMMIES 198g (5 Flavors)",
+        promo: "$75",
+        img: "img/78049.jpg",
+        flavors: [
+          { name: "CHERRY, WATERMELON, GREEN APPLE, STRAWBERRY, ORANGE" }
+        ] },
+      { id: 14,
+        name: "LIFESAVERS GUMMIES 198g (Wild Berries)",
+        promo: "$75",
+        img: "img/78053.jpg",
+        flavors: [
+          { name: "STRAWBERRY, RED RASPBERRY, BLACKBERRY, BLACK RASPBERRY, WHITE GRAPE, CHERRY BERRY" }
+        ] },
+      { id: 15,
+        name: "PRIME HYDRATION 500ml",
+        promo: "1x$30 · 2x$50",
+        mixNote: "SE PUEDEN COMBINAR SABORES",
+        availabilityNote: "SUJETO A DISPONIBILIDAD",
+        img: "img/78062.jpg",
+        flavors: [
+          { name: "BLUE RASPBERRY" },
+          { name: "TROPICAL PUNCH" },
+          { name: "BARCELONA" }
+        ] }
+    ];
+
+    const grid = document.getElementById("catalogGrid");
+    const countLabel = document.getElementById("catalogCount");
+    const searchInput = document.getElementById("searchInput");
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPromo = document.getElementById("modalPromo");
+    const modalFlavors = document.getElementById("modalFlavors");
+
+    const PRODUCTOS_CON_LEYENDAS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15];
+
+    function renderGrid(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(q));
+      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "producto" : "productos"}`;
+      grid.innerHTML = filtered.map(p => `
+        <article class="card" data-id="${p.id}" tabindex="0" role="button" aria-label="Ver sabores de ${p.name}">
+          <div class="card-img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='0.25'" />
+            <span class="promo-badge">${p.promo}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${p.name}</h3>
+            <span class="card-cta">Ver sabores y precios →</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(product) {
+      modalImg.src = product.img;
+      modalImg.alt = product.name;
+      modalTitle.textContent = product.name;
+      modalPromo.textContent = product.promo;
+
+      const labelSabores = modalFlavors.previousElementSibling;
+      if (labelSabores) {
+        labelSabores.innerHTML = PRODUCTOS_CON_LEYENDAS.includes(product.id)
+          ? "SE PUEDEN COMBINAR SABORES<br>SUJETO A DISPONIBILIDAD"
+          : "Sabores y precios disponibles:";
+      }
+
+      if (product.flavors.length) {
+        modalFlavors.innerHTML = product.flavors.map(f => `
+          <div class="flavor-row">
+            <span>${f.name}</span>
+            <span class="flavor-price">${f.price || product.promo}</span>
+          </div>
+        `).join("");
+      } else {
+        modalFlavors.innerHTML = `
+          <div class="flavor-row">
+            <span>Sabores por confirmar (consultar disponibilidad)</span>
+            <span class="flavor-price">${product.promo}</span>
+          </div>
+        `;
+      }
+
+      backdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+    }
+
+    grid.addEventListener("click", (e) => {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const product = PRODUCTS.find(p => p.id === Number(card.dataset.id));
+      if (product) openModal(product);
+    });
+
+    grid.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest(".card");
+        if (!card) return;
+        e.preventDefault();
+        card.click();
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => renderGrid(e.target.value));
+    modalClose.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    renderGrid();
+  </script>
+</body>
+</html>
